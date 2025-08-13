@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Copilot UI Improver</title>
+<link rel="stylesheet" href="popup.css" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+</head>
+<body>
+  <header>
+    <h1>Copilot UI</h1>
+    <span id="version"></span>
+  </header>
+
+  <section class="group">
+    <h2>Layout</h2>
+    <label>
+      <span>Width Mode</span>
+      <select id="chatWidthMode">
+        <option value="normal">Normal</option>
+        <option value="wide">Wide</option>
+        <option value="full">Full</option>
+        <option value="custom">Custom</option>
+      </select>
+    </label>
+    <label id="customWidthRow" class="nested">
+      <span>Custom Width</span>
+      <input id="customWidthValue" type="text" placeholder="e.g. 1400px or 95%" />
+    </label>
+    <label class="inline">
+      <input type="checkbox" id="enableLineLengthGuard" />
+      <span>Line Length Guard</span>
+    </label>
+    <label id="lineCharsRow" class="nested">
+      <span>Max Chars</span>
+      <input type="number" id="maxLineChars" min="60" max="180" step="5" />
+    </label>
+  </section>
+
+  <section class="group">
+    <h2>Typography</h2>
+    <div class="row-inline">
+      <button data-act="font-dec" title="Decrease font">A-</button>
+      <input id="baseFontSizePx" type="number" min="8" max="48" />
+      <button data-act="font-inc" title="Increase font">A+</button>
+      <button data-act="font-reset" title="Reset font size">Reset</button>
+    </div>
+    <label>
+      <span>Line Height</span>
+      <input id="lineHeight" type="number" min="1" max="2" step="0.05" />
+    </label>
+    <label class="inline">
+      <input type="checkbox" id="enableCompactMode" />
+      <span>Compact Mode</span>
+    </label>
+  </section>
+
+  <section class="group">
+    <h2>Visibility</h2>
+    <label class="inline">
+      <input type="checkbox" id="enableDistractionHiding" />
+      <span>Hide Distractions</span>
+    </label>
+    <label class="inline nested">
+      <input type="checkbox" id="hideSidebar" />
+      <span>Hide Sidebar</span>
+    </label>
+    <label class="inline nested">
+      <input type="checkbox" id="hideFooter" />
+      <span>Hide Footer</span>
+    </label>
+    <label class="inline">
+      <input type="checkbox" id="enableStickyInput" />
+      <span>Sticky Input</span>
+    </label>
+    <label class="inline">
+      <input type="checkbox" id="enableMiniPanel" />
+      <span>Mini Panel</span>
+    </label>
+  </section>
+
+  <section class="group">
+    <h2>Utilities</h2>
+    <label class="inline">
+      <input type="checkbox" id="enablePromptCounters" />
+      <span>Prompt Counters</span>
+    </label>
+    <label class="inline">
+      <input type="checkbox" id="showTokenEstimate" />
+      <span>Token Estimate</span>
+    </label>
+    <label class="inline">
+      <input type="checkbox" id="enableCodeBlockTools" />
+      <span>Code Block Tools</span>
+    </label>
+  </section>
+
+  <footer>
+    <button id="openOptions" title="Open full settings page">Advanced…</button>
+    <button id="resetDefaults" title="Reset all settings">Reset</button>
+  </footer>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

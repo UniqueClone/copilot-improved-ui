@@ -1,0 +1,175 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font: 13px/1.4 system-ui, -apple-system, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  color: #eee;
+  background: #1e1f25;
+  min-width: 300px;
+  max-width: 360px;
+  padding: 10px 10px 14px 10px;
+}
+
+header {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+h1 {
+  font-size: 16px;
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: .5px;
+}
+
+#version {
+  font-size: 11px;
+  opacity: .65;
+}
+
+section.group {
+  border: 1px solid #333a;
+  padding: 8px 10px 10px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  background: #24252c;
+}
+
+section.group h2 {
+  margin: 0 0 6px 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .3px;
+  color: #a5c2ff;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+
+label.inline {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+label.nested {
+  margin-left: 10px;
+}
+
+.row-inline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+input[type="number"],
+input[type="text"],
+select {
+  background: #181a20;
+  border: 1px solid #333a;
+  color: #f5f5f5;
+  border-radius: 4px;
+  padding: 4px 6px;
+  font: inherit;
+  width: 100%;
+}
+
+input[type="checkbox"] {
+  transform: scale(1.05);
+  cursor: pointer;
+}
+
+button {
+  background: #2d69ff;
+  color: #fff;
+  border: none;
+  font: 12px/1 system-ui;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  letter-spacing: .3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+button[data-act],
+.row-inline button {
+  background: #303237;
+  padding: 4px 8px;
+  border-radius: 5px;
+}
+
+button[data-act]:hover,
+.row-inline button:hover {
+  background: #3a3d44;
+}
+
+button.primary {
+  background: #2d69ff;
+}
+
+button.primary:hover {
+  background: #3177ff;
+}
+
+button.danger {
+  background: #b93838;
+}
+
+button.danger:hover {
+  background: #cc4242;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+footer button {
+  flex: 1;
+}
+
+#customWidthRow,
+#lineCharsRow {
+  display: none;
+}
+
+#customWidthRow.active,
+#lineCharsRow.active {
+  display: flex;
+}
+
+.inline span {
+  flex: 1;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3a3d44;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4a4e55;
+}

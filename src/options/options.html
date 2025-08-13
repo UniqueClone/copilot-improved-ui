@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Copilot UI Improver • Advanced Settings</title>
+<link rel="stylesheet" href="options.css" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+</head>
+<body>
+  <header>
+    <h1>Copilot UI Improver</h1>
+    <div id="meta">
+      <span id="version"></span>
+      <button id="exportSettings" title="Export settings JSON">Export</button>
+      <label for="importFile" class="import-label" title="Import settings JSON">Import<input id="importFile" type="file" accept="application/json" hidden /></label>
+      <button id="resetAll" class="danger" title="Reset all to defaults">Reset</button>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Layout & Width</h2>
+      <div class="row">
+        <label>
+          <span>Width Mode</span>
+          <select id="chatWidthMode">
+            <option value="normal">Normal</option>
+            <option value="wide">Wide</option>
+            <option value="full">Full</option>
+            <option value="custom">Custom</option>
+          </select>
+        </label>
+        <label id="rowCustomWidth">
+          <span>Custom Width</span>
+          <input id="customWidthValue" type="text" placeholder="e.g. 1400px or 90%" />
+        </label>
+      </div>
+      <div class="row inline">
+        <label>
+          <input id="enableLineLengthGuard" type="checkbox" />
+          <span>Enable Line Length Guard</span>
+        </label>
+        <label id="rowLineChars">
+          <span>Max Chars</span>
+          <input id="maxLineChars" type="number" min="60" max="180" step="5" />
+        </label>
+      </div>
+      <div class="row inline">
+        <label>
+          <input id="enableStickyInput" type="checkbox" />
+          <span>Sticky Input Bar</span>
+        </label>
+        <label>
+          <input id="enableCompactMode" type="checkbox" />
+          <span>Compact Mode</span>
+        </label>
+        <label>
+          <input id="enableMiniPanel" type="checkbox" />
+          <span>Floating Mini Panel</span>
+        </label>
+      </div>
+    </section>
+
+    <section>
+      <h2>Typography</h2>
+      <div class="row">
+        <label>
+          <span>Base Font Size (px)</span>
+          <input id="baseFontSizePx" type="number" min="8" max="48" />
+        </label>
+        <div class="buttons-col">
+          <button data-act="font-dec">A-</button>
+          <button data-act="font-inc">A+</button>
+          <button data-act="font-reset">Reset</button>
+        </div>
+        <label>
+          <span>Line Height</span>
+          <input id="lineHeight" type="number" step="0.05" min="1" max="2" />
+        </label>
+      </div>
+    </section>
+
+    <section>
+      <h2>Visibility & Distractions</h2>
+      <div class="row inline wrap">
+        <label>
+          <input id="enableDistractionHiding" type="checkbox" />
+          <span>Enable Hiding</span>
+        </label>
+        <label>
+          <input id="hideSidebar" type="checkbox" />
+          <span>Hide Sidebar</span>
+        </label>
+        <label>
+          <input id="hideFooter" type="checkbox" />
+          <span>Hide Footer</span>
+        </label>
+        <label>
+          <input id="enableCodeBlockTools" type="checkbox" />
+          <span>Code Block Tools</span>
+        </label>
+        <label>
+          <input id="codeBlockAutoExpand" type="checkbox" />
+          <span>Auto Expand Code</span>
+        </label>
+        <label>
+          <input id="enableAutoExpandAnswers" type="checkbox" />
+          <span>Auto Expand Answers</span>
+        </label>
+      </div>
+    </section>
+
+    <section>
+      <h2>Utilities & Counters</h2>
+      <div class="row inline wrap">
+        <label>
+          <input id="enablePromptCounters" type="checkbox" />
+          <span>Prompt Counters</span>
+        </label>
+        <label>
+          <input id="showTokenEstimate" type="checkbox" />
+          <span>Token Estimate</span>
+        </label>
+        <label>
+          <input id="enableExport" type="checkbox" />
+          <span>Enable Export</span>
+        </label>
+        <label>
+          <input id="exportIncludeTimestamps" type="checkbox" />
+          <span>Include Timestamps</span>
+        </label>
+        <label>
+          <input id="enableConversationUtilities" type="checkbox" />
+          <span>Conversation Utilities</span>
+        </label>
+      </div>
+    </section>
+
+    <section>
+      <h2>Themes & Accessibility</h2>
+      <div class="row">
+        <label>
+          <span>Theme Variant</span>
+          <select id="theme">
+            <option value="system">System</option>
+            <option value="lightPlus">Light+</option>
+            <option value="dim">Dim</option>
+            <option value="darkHC">Dark High Contrast</option>
+            <option value="custom">Custom</option>
+          </select>
+        </label>
+        <label class="inline">
+          <input id="enableThemeTweaks" type="checkbox" />
+          <span>Enable Theme Tweaks</span>
+        </label>
+      </div>
+      <div class="row inline">
+        <label>
+          <input id="enableAccessibility" type="checkbox" />
+          <span>Accessibility Mode</span>
+        </label>
+        <label>
+          <input id="highContrast" type="checkbox" />
+          <span>High Contrast</span>
+        </label>
+        <label>
+          <input id="dyslexicFont" type="checkbox" />
+          <span>Dyslexic Font (if installed)</span>
+        </label>
+      </div>
+      <div id="customCSSBlock">
+        <label>
+          <span>Custom CSS (applies inside page)</span>
+          <textarea id="customCSS" placeholder="/* Enter custom CSS overrides */" rows="6"></textarea>
+        </label>
+        <button id="applyCustomCSS" class="secondary">Save Custom CSS</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Keyboard Shortcuts</h2>
+      <p class="hint">You can customize shortcuts in the browser's extension shortcuts page.</p>
+      <ul id="shortcutList">
+        <li><code>Increase Font</code> (increase_font)</li>
+        <li><code>Decrease Font</code> (decrease_font)</li>
+        <li><code>Reset Font</code> (reset_font)</li>
+        <li><code>Cycle Width</code> (cycle_width)</li>
+        <li><code>Toggle Compact</code> (toggle_compact)</li>
+        <li><code>Toggle Distractions</code> (toggle_distractions)</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>About</h2>
+      <p>Copilot UI Improver enhances readability, productivity, and accessibility on copilot.microsoft.com.</p>
+      <p class="mono" id="buildMeta"></p>
+    </section>
+  </main>
+
+  <div id="toast" hidden></div>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

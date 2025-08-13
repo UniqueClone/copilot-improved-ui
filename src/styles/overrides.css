@@ -1,0 +1,158 @@
+/* Base style overrides injected by Copilot UI Improver (Phase 1 core features). 
+   Uses CSS variables so JS only mutates root variables instead of many nodes.
+*/
+
+:root {
+  --copilot-base-font-size: 16px;
+  --copilot-line-height: 1.5;
+  --copilot-chat-max-width: 1200px;
+  --copilot-paragraph-max-width: none;
+}
+
+body[data-copilot-ui-enhanced="1"] {
+  font-size: var(--copilot-base-font-size);
+  line-height: var(--copilot-line-height);
+}
+
+body[data-copilot-ui-enhanced="1"] .copilot-ui-improver-chat-boundary {
+  max-width: var(--copilot-chat-max-width);
+  margin-left: auto !important;
+  margin-right: auto !important;
+  width: 100%;
+  transition: max-width 0.25s ease;
+  position: relative;
+}
+
+/* Compact mode adjustments (class toggled on body) */
+body.copilot-ui-compact [data-copilot-message] {
+  padding-top: 4px !important;
+  padding-bottom: 4px !important;
+  margin-top: 2px !important;
+  margin-bottom: 2px !important;
+}
+
+body.copilot-ui-compact .copilot-chat-input-container {
+  padding: 4px 6px !important;
+}
+
+/* Sticky input bar */
+body.copilot-ui-sticky-input .copilot-chat-input-container {
+  position: sticky;
+  bottom: 0;
+  z-index: 50;
+  backdrop-filter: blur(6px);
+  background: color-mix(in srgb, var(--copilot-bg, #111) 80%, transparent);
+}
+
+/* Distraction hiding */
+body.copilot-ui-hide-sidebar [data-copilot-sidebar],
+body.copilot-ui-hide-footer [data-copilot-footer] {
+  display: none !important;
+}
+
+/* Line length guard */
+body.copilot-ui-linelength p,
+body.copilot-ui-linelength li,
+body.copilot-ui-linelength code {
+  max-width: var(--copilot-paragraph-max-width);
+}
+
+/* Mini panel (floating) */
+#copilot-ui-mini-panel {
+  position: fixed;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  gap: 4px;
+  background: rgba(32,32,40,0.85);
+  padding: 6px 8px;
+  border-radius: 8px;
+  font: 12px/1.2 system-ui, sans-serif;
+  z-index: 999999;
+  backdrop-filter: blur(6px);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+
+#copilot-ui-mini-panel button {
+  all: unset;
+  cursor: pointer;
+  padding: 2px 6px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 4px;
+  color: #fff;
+  font-size: 12px;
+}
+
+#copilot-ui-mini-panel button:hover {
+  background: rgba(255,255,255,0.18);
+}
+
+/* Hidden by default if user disables mini panel */
+#copilot-ui-mini-panel[hidden] {
+  display: none !important;
+}
+
+/* Code block tools placeholder (Phase 2/3) */
+.copilot-ui-code-tools {
+  display: flex;
+  gap: 4px;
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  z-index: 2;
+}
+
+.copilot-ui-code-tools button {
+  all: unset;
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  padding: 2px 4px;
+  font-size: 11px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.copilot-ui-code-tools button:hover {
+  background: rgba(0,0,0,0.75);
+}
+
+/* Theme placeholders (will be expanded Phase 4) */
+body[data-copilot-theme="dim"] {
+  --copilot-bg: #1f2228;
+  --copilot-fg: #e4e7ec;
+  background-color: var(--copilot-bg);
+  color: var(--copilot-fg);
+}
+
+body[data-copilot-theme="darkHC"] {
+  --copilot-bg: #000;
+  --copilot-fg: #fff;
+  background-color: var(--copilot-bg);
+  color: var(--copilot-fg);
+}
+
+/* Accessibility high contrast outlines */
+body.copilot-ui-high-contrast *:focus {
+  outline: 2px solid #ffbf00 !important;
+  outline-offset: 2px;
+}
+
+/* Prompt counters (inline near input) */
+#copilot-ui-prompt-counters {
+  font: 11px/1.2 system-ui, sans-serif;
+  color: #888;
+  display: flex;
+  gap: 8px;
+  padding: 2px 4px 0 4px;
+}
+
+#copilot-ui-prompt-counters strong {
+  color: #ccc;
+  font-weight: 600;
+}
+
+/* Utility classes */
+.copilot-ui-hidden {
+  display: none !important;
+}

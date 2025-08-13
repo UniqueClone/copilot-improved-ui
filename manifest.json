@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "Copilot UI Improver",
+  "description": "Enhances copilot.microsoft.com with wider chat, adjustable typography, layout tweaks, and productivity utilities.",
+  "version": "0.1.0",
+  "permissions": ["storage"],
+  "host_permissions": [
+        "https://copilot.microsoft.com/*"
+  ],
+  "optional_host_permissions": [
+    "https://www.bing.com/chat*"
+  ],
+  "action": {
+    "default_title": "Copilot UI Improver",
+    "default_popup": "build/popup.html"
+  },
+  "options_page": "build/options.html",
+  "background": {
+    "service_worker": "build/serviceWorker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://copilot.microsoft.com/*"
+      ],
+      "js": ["build/contentScript.js"],
+      "css": ["build/overrides.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "increase_font": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+K"
+      },
+      "description": "Increase base font size"
+    },
+    "decrease_font": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+J"
+      },
+      "description": "Decrease base font size"
+    },
+    "reset_font": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+R"
+      },
+      "description": "Reset font size"
+    },
+    "cycle_width": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+W"
+      },
+      "description": "Cycle chat width mode"
+    }
+  }
+}
